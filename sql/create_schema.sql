@@ -2,6 +2,7 @@
 DROP TABLE IF EXISTS order_reviews CASCADE;
 DROP TABLE IF EXISTS order_payments CASCADE;
 DROP TABLE IF EXISTS orders CASCADE;
+DROP TABLE IF EXISTS order_items CASCADE;
 DROP TABLE IF EXISTS products CASCADE;
 DROP TABLE IF EXISTS sellers CASCADE;
 DROP TABLE IF EXISTS customers CASCADE;
@@ -43,21 +44,21 @@ CREATE TABLE orders (
 
 CREATE TABLE order_items (
     order_id            VARCHAR(50) REFERENCES orders(order_id),
-    order_item_seg      INTEGER,
+    order_item_seq      INTEGER,
     product_id          VARCHAR(50) REFERENCES products(product_id),
     seller_id           VARCHAR(50) REFERENCES sellers(seller_id),
     price               NUMERIC(10,2) NOT NULL,
     freight_value       NUMERIC(10,2),
-    PRIMARY KEY (order_id, order_item_seg)
+    PRIMARY KEY (order_id, order_item_seq)
 );
 
 CREATE TABLE order_payments (
     order_id            VARCHAR(50) REFERENCES orders(order_id),
-    payment_seg         INTEGER,
+    payment_seq         INTEGER,
     payment_type        VARCHAR(20),
     installments        INTEGER,
     payment_value       NUMERIC(10,2),
-    PRIMARY KEY (order_id, payment_seg)
+    PRIMARY KEY (order_id, payment_seq)
 );
 
 CREATE TABLE order_reviews (
