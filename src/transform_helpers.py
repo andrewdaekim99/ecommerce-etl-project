@@ -1,5 +1,4 @@
 from datetime import datetime
-from plistlib import FMT_BINARY
 
 def parse_timestamp(value, formats=None):
     """
@@ -9,7 +8,7 @@ def parse_timestamp(value, formats=None):
     if not value or not value.strip():
         return None
     if formats is None:
-        formats = ['%Y-%m-%d %H:%M:%S', '%Y-%m=%dT%H:%M:%S']
+        formats = ['%Y-%m-%d %H:%M:%S', '%Y-%m-%dT%H:%M:%S']
     for fmt in formats:
         try:
             return datetime.strptime(value.strip(), fmt)

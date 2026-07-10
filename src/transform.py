@@ -1,4 +1,3 @@
-from ast import parse
 import logging
 from transform_helpers import parse_timestamp, clean_string, parse_decimal, parse_int
 
@@ -78,7 +77,7 @@ def transform_orders(raw_rows):
             'purchase_timestamp': parse_timestamp(row.get('order_purchase_timestamp')),
             'approved_timestamp': parse_timestamp(row.get('order_approved_at')),
             'delivered_timestamp': parse_timestamp(row.get('order_delivered_customer_date')),
-            'estimated_delivery': parse_timestamp(row.get('order_estimated_deliver_date')),
+            'estimated_delivery': parse_timestamp(row.get('order_estimated_delivery_date')),
         })
     logger.info(f'orders: {len(cleaned)} valid, {skipped} skipped')
     return cleaned
@@ -133,7 +132,7 @@ def transform_reviews(raw_rows):
             'review_id': review_id,
             'order_id': order_id,
             'review_score': score,
-            'review_comment': clean_string(row.get('review_coimment_message')),
+            'review_comment': clean_string(row.get('review_comment_message')),
         })
     logger.info(f'reviews: {len(cleaned)} rows transformed')
     return cleaned
